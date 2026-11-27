@@ -65,3 +65,40 @@ name | text | 駅名
 change | text | 乗り換え線
 passengers | text | 乗降客数
 distance | text | 東京駅からの距離
+
+### ギター管理アプリ（guitar）
+#### ページ遷移図
+```mermaid
+stateDiagram-v2
+[*] --> /guitar
+/guitar --> /guitar/:number:モデル名をクリック
+/guitar --> /guitar/create:追加
+/guitar/create --> /public/guitar_new.html:リダイレクト
+/public/guitar_new.html --> /guitar:登録(POST)(1)
+/guitar/:number --> /guitar/edit/:number:編集
+/guitar/edit/:number --> /guitar/update/:number:更新(POST)(2)
+/guitar/update/:number --> /guitar:リダイレクト
+/guitar/:number --> /guitar/delete/:number:削除(確認ダイアログでOK)
+/guitar/delete/:number --> /guitar:リダイレクト
+/guitar/:number --> /guitar:一覧に戻る
+/guitar/edit/:number --> /guitar:一覧に戻る
+/public/guitar_new.html --> /guitar:一覧に戻る
+```
+
+#### リソース名と機能
+機能 | メソッド | リソース名
+-|-|-
+一覧 | GET | /guitar
+新規登録フォーム | GET | /guitar/create
+新規登録処理 | POST | /guitar
+詳細表示 | GET | /guitar/:number
+編集フォーム | GET | /guitar/edit/:number
+更新処理 | POST | /guitar/update/:number
+削除処理 | GET | /guitar/delete/:number
+
+#### (1)(2)のパラメータ（リクエストボディ）
+
+パラメータ名 | 属性 | 内容
+-|-|-
+maker | text | メーカー
+model | text | モデル名
