@@ -64,6 +64,26 @@ app.get("/guitar/:number", (req, res) => {
   res.render('guitar_detail', {id: number, data: detail} );
 });
 
+// ギターの編集フォーム
+app.get("/guitar/edit/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  const detail = guitar[ number ];
+  if( !detail ) return res.status(404).send("そのギターは存在しません");
+  res.render('guitar_edit', {id: number, data: detail} );
+});
+
+// ギターの更新処理
+app.post("/guitar/update/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  if( !guitar[number] ) return res.status(404).send("そのギターは存在しません");
+  guitar[number].maker = req.body.maker;
+  guitar[number].model = req.body.model;
+  console.log( guitar );
+  res.redirect('/guitar');
+});
+
 app.get("/hello1", (req, res) => {
   const message1 = "Hello world";
   const message2 = "Bon jour";
