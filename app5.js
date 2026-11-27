@@ -124,6 +124,11 @@ app.get("/keiyo2", (req, res) => {
   res.render('keiyo2', {data: station2} );
 });
 
+// Create（新規登録フォームへ）※ /keiyo2/:number より前に書くこと
+app.get("/keiyo2/create", (req, res) => {
+  res.redirect('/public/keiyo2_new.html');
+});
+
 // Read（詳細表示）
 app.get("/keiyo2/:number", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
@@ -131,6 +136,45 @@ app.get("/keiyo2/:number", (req, res) => {
   const detail = station2[ number ];
   if( !detail ) return res.status(404).send("その駅は存在しません");
   res.render('keiyo2_detail', {id: number, data: detail} );
+});
+
+// Create（新規登録処理）
+app.post("/keiyo2", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  // 削除後に length+1 だとIDが重複するので，最大のID+1にする
+  const id = station2.reduce( (max, s) => Math.max(max, s.id), 0 ) + 1;
+  const code = req.body.code;
+  const name = req.body.name;
+  const change = req.body.change;
+  const passengers = req.body.passengers;
+  const distance = req.body.distance;
+  station2.push( { id: id, code: code, name: name, change: change, passengers: passengers, distance: distance } );
+  console.log( station2 );
+  res.render('keiyo2', {data: station2} );
+});
+
+// Edit（編集フォーム）
+app.get("/keiyo2/edit/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  const detail = station2[ number ];
+  if( !detail ) return res.status(404).send("その駅は存在しません");
+  res.render('keiyo2_edit', {id: number, data: detail} );
+});
+
+// Update（更新処理）
+app.post("/keiyo2/update/:number", (req, res) => {
+  // 本来は各項目が正しいか厳重にチェックする
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  if( !station2[number] ) return res.status(404).send("その駅は存在しません");
+  station2[number].code = req.body.code;
+  station2[number].name = req.body.name;
+  station2[number].change = req.body.change;
+  station2[number].passengers = req.body.passengers;
+  station2[number].distance = req.body.distance;
+  console.log( station2 );
+  res.redirect('/keiyo2' );
 });
 
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
