@@ -38,13 +38,21 @@ app.get("/guitar", (req, res) => {
   res.render('guitar', { data: guitar });
 });
 
-app.get("/guitar_add", (req, res) => {
-  let id = req.query.id;
-  let maker = req.query.maker;
-  let model = req.query.model;
-  let newdata = { id: id, maker: maker, model: model };
-  guitar.push( newdata );
-  res.redirect('/public/guitar_add.html');
+// ギターの新規登録フォームへ ※ /guitar/:number より前に書くこと
+app.get("/guitar/create", (req, res) => {
+  res.redirect('/public/guitar_new.html');
+});
+
+// ギターの新規登録処理
+app.post("/guitar", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  // 削除後に length+1 だとIDが重複するので，最大のID+1にする
+  const id = guitar.reduce( (max, g) => Math.max(max, g.id), 0 ) + 1;
+  const maker = req.body.maker;
+  const model = req.body.model;
+  guitar.push( { id: id, maker: maker, model: model } );
+  console.log( guitar );
+  res.redirect('/guitar');
 });
 
 // ギターの詳細表示
