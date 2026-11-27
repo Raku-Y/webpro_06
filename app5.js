@@ -47,6 +47,15 @@ app.get("/guitar_add", (req, res) => {
   res.redirect('/public/guitar_add.html');
 });
 
+// ギターの詳細表示
+app.get("/guitar/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  const detail = guitar[ number ];
+  if( !detail ) return res.status(404).send("そのギターは存在しません");
+  res.render('guitar_detail', {id: number, data: detail} );
+});
+
 app.get("/hello1", (req, res) => {
   const message1 = "Hello world";
   const message2 = "Bon jour";

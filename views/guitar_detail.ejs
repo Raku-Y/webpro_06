@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title><%= data.maker %> <%= data.model %></title>
+</head>
+<body>
+  <h2><%= data.maker %> <%= data.model %>の詳細</h2>
+  <table border="1">
+    <tr><th>項目</th><th>データ</th></tr>
+    <tr><td>ID</td><td><%= data.id %></td></tr>
+    <tr><td>メーカー</td><td><%= data.maker %></td></tr>
+    <tr><td>モデル</td><td><%= data.model %></td></tr>
+  </table>
+  <p><a href="/guitar">一覧に戻る</a></p>
+</body>
+</html>
