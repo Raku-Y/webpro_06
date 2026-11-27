@@ -138,6 +138,20 @@ app.get("/keiyo2/:number", (req, res) => {
   res.render('keiyo2_detail', {id: number, data: detail} );
 });
 
+// Delete（削除処理）
+app.get("/keiyo2/delete/:number", (req, res) => {
+  // 本来は削除の確認ページを表示する（今回は詳細ページの確認ダイアログで代用）
+  // 本来ならここにDBとのやり取りが入る
+  const number = Number( req.params.number );
+  // 削除する番号が存在するかチェックする
+  if( !Number.isInteger(number) || number < 0 || number >= station2.length ) {
+    return res.status(404).send("削除する駅が存在しません");
+  }
+  station2.splice( number, 1 );
+  console.log( station2 );
+  res.redirect('/keiyo2' );
+});
+
 // Create（新規登録処理）
 app.post("/keiyo2", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
