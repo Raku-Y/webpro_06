@@ -25,3 +25,43 @@ hand | text | ユーザの手 | グー/チョキ/パー
 win | hidden | 勝利数 | これまでの勝利数
 total | hidden | 対戦数 | これまでの対戦数
 
+
+### 京葉線データベースアプリ（keiyo2）
+#### ページ遷移図
+```mermaid
+stateDiagram-v2
+[*] --> /keiyo2
+/keiyo2 --> /keiyo2/:number:駅名をクリック
+/keiyo2 --> /keiyo2/create:追加
+/keiyo2/create --> /public/keiyo2_new.html:リダイレクト
+/public/keiyo2_new.html --> /keiyo2:登録(POST)(1)
+/keiyo2/:number --> /keiyo2/edit/:number:編集
+/keiyo2/edit/:number --> /keiyo2/update/:number:更新(POST)(2)
+/keiyo2/update/:number --> /keiyo2:リダイレクト
+/keiyo2/:number --> /keiyo2/delete/:number:削除(確認ダイアログでOK)
+/keiyo2/delete/:number --> /keiyo2:リダイレクト
+/keiyo2/:number --> /keiyo2:駅一覧に戻る
+/keiyo2/edit/:number --> /keiyo2:駅一覧に戻る
+/public/keiyo2_new.html --> /keiyo2:駅一覧に戻る
+```
+
+#### リソース名と機能
+機能 | メソッド | リソース名
+-|-|-
+一覧 | GET | /keiyo2
+新規登録フォーム | GET | /keiyo2/create
+新規登録処理 | POST | /keiyo2
+詳細表示 | GET | /keiyo2/:number
+編集フォーム | GET | /keiyo2/edit/:number
+更新処理 | POST | /keiyo2/update/:number
+削除処理 | GET | /keiyo2/delete/:number
+
+#### (1)(2)のパラメータ（リクエストボディ）
+
+パラメータ名 | 属性 | 内容
+-|-|-
+code | text | 駅コード
+name | text | 駅名
+change | text | 乗り換え線
+passengers | text | 乗降客数
+distance | text | 東京駅からの距離
