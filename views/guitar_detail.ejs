@@ -13,6 +13,7 @@
     <tr><td>モデル</td><td><%= data.model %></td></tr>
   </table>
   <p><a href="/guitar/edit/<%= id %>">編集</a></p>
+  <p><a href="/guitar/delete/<%= id %>" onclick="return confirm('<%= data.model %>を削除しますか？');">削除</a></p>
   <p><a href="/guitar">一覧に戻る</a></p>
 </body>
 </html>

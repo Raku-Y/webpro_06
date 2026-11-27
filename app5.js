@@ -84,6 +84,19 @@ app.post("/guitar/update/:number", (req, res) => {
   res.redirect('/guitar');
 });
 
+// ギターの削除処理
+app.get("/guitar/delete/:number", (req, res) => {
+  // 本来は削除の確認ページを表示する（今回は詳細ページの確認ダイアログで代用）
+  // 本来ならここにDBとのやり取りが入る
+  const number = Number( req.params.number );
+  if( !Number.isInteger(number) || number < 0 || number >= guitar.length ) {
+    return res.status(404).send("削除するギターが存在しません");
+  }
+  guitar.splice( number, 1 );
+  console.log( guitar );
+  res.redirect('/guitar');
+});
+
 app.get("/hello1", (req, res) => {
   const message1 = "Hello world";
   const message2 = "Bon jour";
