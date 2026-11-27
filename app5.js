@@ -3,6 +3,7 @@ const app = express();
 
 app.set('view engine', 'ejs');
 app.use("/public", express.static(__dirname + "/public"));
+app.use(express.urlencoded({ extended: true }));
 
 let station = [
   { id:1, code:"JE01", name:"東京駅"},
@@ -103,6 +104,33 @@ app.get("/janken", (req, res) => {
     total: total
   }
   res.render( 'janken', display );
+});
+
+
+// ---- 京葉線データベースアプリ（keiyo2） ----
+let station2 = [
+  { id:1, code:"JE01", name:"東京駅", change:"総武本線，中央線，etc", passengers:403831, distance:0 },
+  { id:2, code:"JE05", name:"新木場駅", change:"有楽町線，りんかい線", passengers:67206, distance:7.4 },
+  { id:3, code:"JE07", name:"舞浜駅", change:"舞浜リゾートライン", passengers:76156, distance:12.7 },
+  { id:4, code:"JE12", name:"新習志野駅", change:"", passengers:11655, distance:28.3 },
+  { id:5, code:"JE13", name:"幕張豊砂駅", change:"", passengers:0, distance:29.9 },
+  { id:6, code:"JE14", name:"海浜幕張駅", change:"", passengers:61316, distance:31.7 },
+  { id:7, code:"JE09", name:"新浦安駅", change:"", passengers:62112, distance:16.1 },
+];
+
+// 一覧
+app.get("/keiyo2", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  res.render('keiyo2', {data: station2} );
+});
+
+// Read（詳細表示）
+app.get("/keiyo2/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  const detail = station2[ number ];
+  if( !detail ) return res.status(404).send("その駅は存在しません");
+  res.render('keiyo2_detail', {id: number, data: detail} );
 });
 
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
