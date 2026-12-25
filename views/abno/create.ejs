@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>アブノーマリティの追加</title>
+</head>
+<body>
+  <h1>アブノーマリティの追加</h1>
+  <form action="/abno" method="post">
+    <table border="1">
+      <tr><th>識別番号</th><td><input type="text" name="code" placeholder="O-03-03" required></td></tr>
+      <tr><th>名前</th><td><input type="text" name="name" required></td></tr>
+      <tr><th>危険度</th><td><input type="text" name="risk" placeholder="ZAYIN／TETH／HE／WAW／ALEPH"></td></tr>
+      <tr><th>作業ダメージ</th><td><input type="text" name="damage" placeholder="RED／WHITE／BLACK／PALE"></td></tr>
+      <tr><th>脱走</th><td><input type="text" name="escape" placeholder="する／しない"></td></tr>
+      <tr><th>E.G.O.</th><td><input type="text" name="ego"></td></tr>
+      <tr><th>メモ</th><td><input type="text" name="memo"></td></tr>
+    </table>
+    <input type="submit" value="登録">
+  </form>
+  <p><a href="/abno">一覧に戻る</a></p>
+</body>
+</html>

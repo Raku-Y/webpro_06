@@ -116,6 +116,33 @@ app.get("/abno", (req, res) => {
   res.render('abno/list', { data: abno });
 });
 
+// 追加フォーム（/abno/:number より前に書くこと）
+app.get("/abno/create", (req, res) => {
+  res.render('abno/create');
+});
+
+// 追加処理
+app.post("/abno", (req, res) => {
+  // idは今ある最大のid+1にする（削除後に重複しないように）
+  let id = 1;
+  for( let row of abno ) {
+    if( row.id >= id ) id = row.id + 1;
+  }
+  const newdata = {
+    id: id,
+    code: req.body.code,
+    name: req.body.name,
+    risk: req.body.risk,
+    damage: req.body.damage,
+    escape: req.body.escape,
+    ego: req.body.ego,
+    memo: req.body.memo
+  };
+  abno.push( newdata );
+  console.log( newdata );
+  res.redirect('/abno');
+});
+
 // 詳細表示
 app.get("/abno/:number", (req, res) => {
   const number = req.params.number;
