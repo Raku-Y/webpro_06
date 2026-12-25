@@ -81,4 +81,25 @@ app.post("/guitar/update/:number", (req, res) => {
   res.redirect('/guitar/' + number);
 });
 
+// 削除確認
+app.get("/guitar/delete/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = guitar[ number ];
+  if( !detail ) {
+    return res.status(404).send("そのギターは存在しません");
+  }
+  res.render('guitar/delete', { number: number, data: detail });
+});
+
+// 削除処理
+app.post("/guitar/delete/:number", (req, res) => {
+  const number = req.params.number;
+  if( !guitar[ number ] ) {
+    return res.status(404).send("そのギターは存在しません");
+  }
+  guitar.splice( number, 1 );
+  console.log( guitar );
+  res.redirect('/guitar');
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
