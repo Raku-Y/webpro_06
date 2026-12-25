@@ -55,4 +55,30 @@ app.get("/guitar/:number", (req, res) => {
   res.render('guitar/detail', { number: number, data: detail });
 });
 
+// 編集フォーム
+app.get("/guitar/edit/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = guitar[ number ];
+  if( !detail ) {
+    return res.status(404).send("そのギターは存在しません");
+  }
+  res.render('guitar/edit', { number: number, data: detail });
+});
+
+// 更新処理
+app.post("/guitar/update/:number", (req, res) => {
+  const number = req.params.number;
+  if( !guitar[ number ] ) {
+    return res.status(404).send("そのギターは存在しません");
+  }
+  // idは変更しない
+  guitar[ number ].maker = req.body.maker;
+  guitar[ number ].model = req.body.model;
+  guitar[ number ].type = req.body.type;
+  guitar[ number ].color = req.body.color;
+  guitar[ number ].price = req.body.price;
+  console.log( guitar[ number ] );
+  res.redirect('/guitar/' + number);
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));

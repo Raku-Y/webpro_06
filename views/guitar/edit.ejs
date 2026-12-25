@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title><%= data.model %>の編集</title>
+</head>
+<body>
+  <h1><%= data.maker %> <%= data.model %>の編集</h1>
+  <form action="/guitar/update/<%= number %>" method="post">
+    <table border="1">
+      <tr><th>ID</th><td><%= data.id %></td></tr>
+      <tr><th>メーカー</th><td><input type="text" name="maker" value="<%= data.maker %>" required></td></tr>
+      <tr><th>モデル</th><td><input type="text" name="model" value="<%= data.model %>" required></td></tr>
+      <tr><th>種類</th><td><input type="text" name="type" value="<%= data.type %>"></td></tr>
+      <tr><th>色</th><td><input type="text" name="color" value="<%= data.color %>"></td></tr>
+      <tr><th>値段（円）</th><td><input type="number" name="price" value="<%= data.price %>"></td></tr>
+    </table>
+    <input type="submit" value="更新">
+  </form>
+  <p><a href="/guitar/<%= number %>">戻る</a></p>
+</body>
+</html>
