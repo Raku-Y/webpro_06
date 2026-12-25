@@ -104,11 +104,11 @@ app.post("/guitar/delete/:number", (req, res) => {
 
 // ===== アブノーマリティ =====
 let abno = [
-  { id:1, code:"O-03-03", name:"One Sin and Hundreds of Good Deeds", risk:"ZAYIN", damage:"WHITE", escape:"しない", ego:"Penitence", memo:"" },
-  { id:2, code:"O-02-56", name:"Punishing Bird", risk:"TETH", damage:"RED", escape:"する", ego:"Beak", memo:"" },
-  { id:3, code:"F-01-02", name:"Scorched Girl", risk:"TETH", damage:"RED", escape:"する", ego:"Fourth Match Flame", memo:"" },
-  { id:4, code:"O-02-40", name:"Big Bird", risk:"WAW", damage:"BLACK", escape:"する", ego:"Lamp", memo:"" },
-  { id:5, code:"O-06-20", name:"Nothing There", risk:"ALEPH", damage:"RED", escape:"する", ego:"Mimicry", memo:"" },
+  { id:1, code:"O-03-03", name:"たった一つの罪と何百もの善", risk:"ZAYIN", damage:"WHITE", escape:"しない", ego:"Penitence", memo:"" },
+  { id:2, code:"O-02-56", name:"罰鳥", risk:"TETH", damage:"RED", escape:"する", ego:"Beak", memo:"" },
+  { id:3, code:"F-01-02", name:"マッチガール", risk:"TETH", damage:"RED", escape:"する", ego:"Fourth Match Flame", memo:"" },
+  { id:4, code:"O-02-40", name:"大鳥", risk:"WAW", damage:"BLACK", escape:"する", ego:"Lamp", memo:"" },
+  { id:5, code:"O-06-20", name:"何もない", risk:"ALEPH", damage:"RED", escape:"する", ego:"Mimicry", memo:"" },
 ];
 
 // 一覧表示
