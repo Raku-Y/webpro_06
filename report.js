@@ -20,6 +20,31 @@ app.get("/guitar", (req, res) => {
   res.render('guitar/list', { data: guitar });
 });
 
+// 追加フォーム（/guitar/:number より前に書くこと）
+app.get("/guitar/create", (req, res) => {
+  res.render('guitar/create');
+});
+
+// 追加処理
+app.post("/guitar", (req, res) => {
+  // idは今ある最大のid+1にする（削除後に重複しないように）
+  let id = 1;
+  for( let row of guitar ) {
+    if( row.id >= id ) id = row.id + 1;
+  }
+  const newdata = {
+    id: id,
+    maker: req.body.maker,
+    model: req.body.model,
+    type: req.body.type,
+    color: req.body.color,
+    price: req.body.price
+  };
+  guitar.push( newdata );
+  console.log( newdata );
+  res.redirect('/guitar');
+});
+
 // 詳細表示
 app.get("/guitar/:number", (req, res) => {
   const number = req.params.number;
