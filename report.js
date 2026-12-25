@@ -202,4 +202,28 @@ app.post("/abno/delete/:number", (req, res) => {
   res.redirect('/abno');
 });
 
+// ===== 人格 =====
+let identity = [
+  { id:1, sinner:"イサン", name:"LCB囚人", rarity:"0", affiliation:"LCB", keyword:"", hp:"", speed:"", sins:"", passive:"", memo:"" },
+  { id:2, sinner:"ファウスト", name:"LCB囚人", rarity:"0", affiliation:"LCB", keyword:"", hp:"", speed:"", sins:"", passive:"", memo:"" },
+  { id:3, sinner:"ドンキホーテ", name:"LCB囚人", rarity:"0", affiliation:"LCB", keyword:"", hp:"", speed:"", sins:"", passive:"", memo:"" },
+  { id:4, sinner:"良秀", name:"LCB囚人", rarity:"0", affiliation:"LCB", keyword:"", hp:"", speed:"", sins:"", passive:"", memo:"" },
+  { id:5, sinner:"ムルソー", name:"LCB囚人", rarity:"0", affiliation:"LCB", keyword:"", hp:"", speed:"", sins:"", passive:"", memo:"" },
+];
+
+// 一覧表示
+app.get("/identity", (req, res) => {
+  res.render('identity/list', { data: identity });
+});
+
+// 詳細表示
+app.get("/identity/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = identity[ number ];
+  if( !detail ) {
+    return res.status(404).send("その人格は存在しません");
+  }
+  res.render('identity/detail', { number: number, data: detail });
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));

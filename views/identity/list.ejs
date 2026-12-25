@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>人格一覧</title>
+</head>
+<body>
+  <h1>人格一覧</h1>
+  <table border="1">
+    <tr><th>ID</th><th>囚人</th><th>人格名</th><th>レアリティ</th></tr>
+    <% let number = 0 %>
+    <% for( let row of data ) { %>
+      <tr>
+        <td><%= row.id %></td>
+        <td><%= row.sinner %></td>
+        <td><a href="/identity/<%= number %>"><%= row.name %></a></td>
+        <td><%= row.rarity %></td>
+      </tr>
+      <% number += 1 %>
+    <% } %>
+  </table>
+</body>
+</html>

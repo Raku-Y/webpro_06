@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %> <%= data.sinner %></title>
+</head>
+<body>
+  <h1><%= data.name %> <%= data.sinner %></h1>
+  <table border="1">
+    <tr><th>ID</th><td><%= data.id %></td></tr>
+    <tr><th>囚人</th><td><%= data.sinner %></td></tr>
+    <tr><th>人格名</th><td><%= data.name %></td></tr>
+    <tr><th>レアリティ</th><td><%= data.rarity %></td></tr>
+    <tr><th>所属</th><td><%= data.affiliation %></td></tr>
+    <tr><th>キーワード</th><td><%= data.keyword %></td></tr>
+    <tr><th>HP</th><td><%= data.hp %></td></tr>
+    <tr><th>速度</th><td><%= data.speed %></td></tr>
+    <tr><th>スキル属性</th><td><%= data.sins %></td></tr>
+    <tr><th>パッシブ</th><td><%= data.passive %></td></tr>
+    <tr><th>メモ</th><td><%= data.memo %></td></tr>
+  </table>
+  <p><a href="/identity">一覧に戻る</a></p>
+</body>
+</html>
