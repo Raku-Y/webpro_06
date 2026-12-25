@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %>の編集</title>
+</head>
+<body>
+  <h1><%= data.name %>の編集</h1>
+  <form action="/abno/update/<%= number %>" method="post">
+    <table border="1">
+      <tr><th>ID</th><td><%= data.id %></td></tr>
+      <tr><th>識別番号</th><td><input type="text" name="code" value="<%= data.code %>" required></td></tr>
+      <tr><th>名前</th><td><input type="text" name="name" value="<%= data.name %>" required></td></tr>
+      <tr><th>危険度</th><td><input type="text" name="risk" value="<%= data.risk %>"></td></tr>
+      <tr><th>作業ダメージ</th><td><input type="text" name="damage" value="<%= data.damage %>"></td></tr>
+      <tr><th>脱走</th><td><input type="text" name="escape" value="<%= data.escape %>"></td></tr>
+      <tr><th>E.G.O.</th><td><input type="text" name="ego" value="<%= data.ego %>"></td></tr>
+      <tr><th>メモ</th><td><input type="text" name="memo" value="<%= data.memo %>"></td></tr>
+    </table>
+    <input type="submit" value="更新">
+  </form>
+  <p><a href="/abno/<%= number %>">戻る</a></p>
+</body>
+</html>

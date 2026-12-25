@@ -153,4 +153,32 @@ app.get("/abno/:number", (req, res) => {
   res.render('abno/detail', { number: number, data: detail });
 });
 
+// 編集フォーム
+app.get("/abno/edit/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = abno[ number ];
+  if( !detail ) {
+    return res.status(404).send("そのアブノーマリティは存在しません");
+  }
+  res.render('abno/edit', { number: number, data: detail });
+});
+
+// 更新処理
+app.post("/abno/update/:number", (req, res) => {
+  const number = req.params.number;
+  if( !abno[ number ] ) {
+    return res.status(404).send("そのアブノーマリティは存在しません");
+  }
+  // idは変更しない
+  abno[ number ].code = req.body.code;
+  abno[ number ].name = req.body.name;
+  abno[ number ].risk = req.body.risk;
+  abno[ number ].damage = req.body.damage;
+  abno[ number ].escape = req.body.escape;
+  abno[ number ].ego = req.body.ego;
+  abno[ number ].memo = req.body.memo;
+  console.log( abno[ number ] );
+  res.redirect('/abno/' + number);
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
