@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title><%= data.model %></title>
+</head>
+<body>
+  <h1><%= data.maker %> <%= data.model %></h1>
+  <table border="1">
+    <tr><th>ID</th><td><%= data.id %></td></tr>
+    <tr><th>メーカー</th><td><%= data.maker %></td></tr>
+    <tr><th>モデル</th><td><%= data.model %></td></tr>
+    <tr><th>種類</th><td><%= data.type %></td></tr>
+    <tr><th>色</th><td><%= data.color %></td></tr>
+    <tr><th>値段</th><td><%= data.price %>円</td></tr>
+  </table>
+  <p><a href="/guitar">一覧に戻る</a></p>
+</body>
+</html>
