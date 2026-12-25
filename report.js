@@ -102,4 +102,28 @@ app.post("/guitar/delete/:number", (req, res) => {
   res.redirect('/guitar');
 });
 
+// ===== アブノーマリティ =====
+let abno = [
+  { id:1, code:"O-03-03", name:"One Sin and Hundreds of Good Deeds", risk:"ZAYIN", damage:"WHITE", escape:"しない", ego:"Penitence", memo:"" },
+  { id:2, code:"O-02-56", name:"Punishing Bird", risk:"TETH", damage:"RED", escape:"する", ego:"Beak", memo:"" },
+  { id:3, code:"F-01-02", name:"Scorched Girl", risk:"TETH", damage:"RED", escape:"する", ego:"Fourth Match Flame", memo:"" },
+  { id:4, code:"O-02-40", name:"Big Bird", risk:"WAW", damage:"BLACK", escape:"する", ego:"Lamp", memo:"" },
+  { id:5, code:"O-06-20", name:"Nothing There", risk:"ALEPH", damage:"RED", escape:"する", ego:"Mimicry", memo:"" },
+];
+
+// 一覧表示
+app.get("/abno", (req, res) => {
+  res.render('abno/list', { data: abno });
+});
+
+// 詳細表示
+app.get("/abno/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = abno[ number ];
+  if( !detail ) {
+    return res.status(404).send("そのアブノーマリティは存在しません");
+  }
+  res.render('abno/detail', { number: number, data: detail });
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
