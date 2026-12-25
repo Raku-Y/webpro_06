@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %>の削除</title>
+</head>
+<body>
+  <h1><%= data.name %>の削除</h1>
+  <p>このアブノーマリティを削除しますか？</p>
+  <table border="1">
+    <tr><th>ID</th><td><%= data.id %></td></tr>
+    <tr><th>識別番号</th><td><%= data.code %></td></tr>
+    <tr><th>名前</th><td><%= data.name %></td></tr>
+    <tr><th>危険度</th><td><%= data.risk %></td></tr>
+    <tr><th>作業ダメージ</th><td><%= data.damage %></td></tr>
+    <tr><th>脱走</th><td><%= data.escape %></td></tr>
+    <tr><th>E.G.O.</th><td><%= data.ego %></td></tr>
+    <tr><th>メモ</th><td><%= data.memo %></td></tr>
+  </table>
+  <form action="/abno/delete/<%= number %>" method="post">
+    <input type="submit" value="削除">
+  </form>
+  <p><a href="/abno/<%= number %>">キャンセル</a></p>
+</body>
+</html>

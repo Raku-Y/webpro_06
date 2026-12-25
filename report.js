@@ -181,4 +181,25 @@ app.post("/abno/update/:number", (req, res) => {
   res.redirect('/abno/' + number);
 });
 
+// 削除確認
+app.get("/abno/delete/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = abno[ number ];
+  if( !detail ) {
+    return res.status(404).send("そのアブノーマリティは存在しません");
+  }
+  res.render('abno/delete', { number: number, data: detail });
+});
+
+// 削除処理
+app.post("/abno/delete/:number", (req, res) => {
+  const number = req.params.number;
+  if( !abno[ number ] ) {
+    return res.status(404).send("そのアブノーマリティは存在しません");
+  }
+  abno.splice( number, 1 );
+  console.log( abno );
+  res.redirect('/abno');
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
