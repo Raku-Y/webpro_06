@@ -256,4 +256,35 @@ app.get("/identity/:number", (req, res) => {
   res.render('identity/detail', { number: number, data: detail });
 });
 
+// 編集フォーム
+app.get("/identity/edit/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = identity[ number ];
+  if( !detail ) {
+    return res.status(404).send("その人格は存在しません");
+  }
+  res.render('identity/edit', { number: number, data: detail });
+});
+
+// 更新処理
+app.post("/identity/update/:number", (req, res) => {
+  const number = req.params.number;
+  if( !identity[ number ] ) {
+    return res.status(404).send("その人格は存在しません");
+  }
+  // idは変更しない
+  identity[ number ].sinner = req.body.sinner;
+  identity[ number ].name = req.body.name;
+  identity[ number ].rarity = req.body.rarity;
+  identity[ number ].affiliation = req.body.affiliation;
+  identity[ number ].keyword = req.body.keyword;
+  identity[ number ].hp = req.body.hp;
+  identity[ number ].speed = req.body.speed;
+  identity[ number ].sins = req.body.sins;
+  identity[ number ].passive = req.body.passive;
+  identity[ number ].memo = req.body.memo;
+  console.log( identity[ number ] );
+  res.redirect('/identity/' + number);
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));

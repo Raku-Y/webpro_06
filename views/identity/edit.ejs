@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %> <%= data.sinner %>の編集</title>
+</head>
+<body>
+  <h1><%= data.name %> <%= data.sinner %>の編集</h1>
+  <form action="/identity/update/<%= number %>" method="post">
+    <table border="1">
+      <tr><th>ID</th><td><%= data.id %></td></tr>
+      <tr><th>囚人</th><td><input type="text" name="sinner" value="<%= data.sinner %>" required></td></tr>
+      <tr><th>人格名</th><td><input type="text" name="name" value="<%= data.name %>" required></td></tr>
+      <tr><th>レアリティ</th><td><input type="text" name="rarity" value="<%= data.rarity %>"></td></tr>
+      <tr><th>所属</th><td><input type="text" name="affiliation" value="<%= data.affiliation %>"></td></tr>
+      <tr><th>キーワード</th><td><input type="text" name="keyword" value="<%= data.keyword %>"></td></tr>
+      <tr><th>HP</th><td><input type="number" name="hp" value="<%= data.hp %>"></td></tr>
+      <tr><th>速度</th><td><input type="text" name="speed" value="<%= data.speed %>"></td></tr>
+      <tr><th>スキル属性</th><td><input type="text" name="sins" value="<%= data.sins %>"></td></tr>
+      <tr><th>パッシブ</th><td><input type="text" name="passive" value="<%= data.passive %>"></td></tr>
+      <tr><th>メモ</th><td><input type="text" name="memo" value="<%= data.memo %>"></td></tr>
+    </table>
+    <input type="submit" value="更新">
+  </form>
+  <p><a href="/identity/<%= number %>">戻る</a></p>
+</body>
+</html>
