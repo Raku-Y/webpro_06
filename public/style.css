@@ -73,3 +73,9 @@ input[type="submit"].danger:hover {
   color: #cc3333;
   font-weight: bold;
 }
+
+/* 絞り込みのプルダウン */
+select {
+  padding: 4px;
+  margin-right: 4px;
+}

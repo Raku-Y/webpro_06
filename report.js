@@ -15,19 +15,29 @@ let guitar = [
   { id:5, maker:"Yamaha", model:"FG830", type:"アコギ", color:"ナチュラル", price:40000 },
 ];
 
-// 一覧表示（?q=文字 で絞り込み）
+// 一覧表示（?q=文字 で文字の絞り込み，?maker=値，?type=値 で項目の絞り込み）
 app.get("/guitar", (req, res) => {
   const q = req.query.q || "";
+  const maker = req.query.maker || "";
+  const type = req.query.type || "";
+  // メーカーの選択肢は，登録されているギターから重複なしで作る
+  let makers = [];
+  for( let row of guitar ) {
+    if( !makers.includes( row.maker ) ) makers.push( row.maker );
+  }
+  const types = [ "エレキ", "アコギ" ];
   // 絞り込み後も元の配列の番号で詳細ページに行けるように，番号とデータを組にして渡す
   let list = [];
   for( let i = 0; i < guitar.length; i++ ) {
     const row = guitar[ i ];
     const text = row.maker + " " + row.model + " " + row.type + " " + row.color;
-    if( q == "" || text.includes( q ) ) {
+    if( ( q == "" || text.includes( q ) ) &&
+        ( maker == "" || row.maker == maker ) &&
+        ( type == "" || row.type == type ) ) {
       list.push( { number: i, data: row } );
     }
   }
-  res.render('guitar/list', { list: list, q: q });
+  res.render('guitar/list', { list: list, q: q, maker: maker, type: type, makers: makers, types: types });
 });
 
 // 追加フォーム（/guitar/:number より前に書くこと）
@@ -129,19 +139,25 @@ let abno = [
   { id:5, code:"O-06-20", name:"何もない", risk:"ALEPH", damage:"RED", escape:"する", ego:"ミミクリー", memo:"" },
 ];
 
-// 一覧表示（?q=文字 で絞り込み）
+// 一覧表示（?q=文字 で文字の絞り込み，?risk=値，?damage=値 で項目の絞り込み）
 app.get("/abno", (req, res) => {
   const q = req.query.q || "";
+  const risk = req.query.risk || "";
+  const damage = req.query.damage || "";
+  const risks = [ "ZAYIN", "TETH", "HE", "WAW", "ALEPH" ];
+  const damages = [ "RED", "WHITE", "BLACK", "PALE" ];
   // 絞り込み後も元の配列の番号で詳細ページに行けるように，番号とデータを組にして渡す
   let list = [];
   for( let i = 0; i < abno.length; i++ ) {
     const row = abno[ i ];
     const text = row.code + " " + row.name + " " + row.risk + " " + row.damage + " " + row.escape + " " + row.ego + " " + row.memo;
-    if( q == "" || text.includes( q ) ) {
+    if( ( q == "" || text.includes( q ) ) &&
+        ( risk == "" || row.risk == risk ) &&
+        ( damage == "" || row.damage == damage ) ) {
       list.push( { number: i, data: row } );
     }
   }
-  res.render('abno/list', { list: list, q: q });
+  res.render('abno/list', { list: list, q: q, risk: risk, damage: damage, risks: risks, damages: damages });
 });
 
 // 追加フォーム（/abno/:number より前に書くこと）
@@ -268,19 +284,24 @@ function sortIdentity() {
   });
 }
 
-// 一覧表示（?q=文字 で絞り込み）
+// 一覧表示（?q=文字 で文字の絞り込み，?sinner=値，?rarity=値 で項目の絞り込み）
 app.get("/identity", (req, res) => {
   const q = req.query.q || "";
+  const sinner = req.query.sinner || "";
+  const rarity = req.query.rarity || "";
+  const rarities = [ "0", "00", "000" ];
   // 絞り込み後も元の配列の番号で詳細ページに行けるように，番号とデータを組にして渡す
   let list = [];
   for( let i = 0; i < identity.length; i++ ) {
     const row = identity[ i ];
     const text = row.sinner + " " + row.name + " " + row.rarity + " " + row.affiliation + " " + row.keyword + " " + row.sins + " " + row.memo;
-    if( q == "" || text.includes( q ) ) {
+    if( ( q == "" || text.includes( q ) ) &&
+        ( sinner == "" || row.sinner == sinner ) &&
+        ( rarity == "" || row.rarity == rarity ) ) {
       list.push( { number: i, data: row } );
     }
   }
-  res.render('identity/list', { list: list, q: q });
+  res.render('identity/list', { list: list, q: q, sinner: sinner, rarity: rarity, sinners: sinners, rarities: rarities });
 });
 
 // 追加フォーム（/identity/:number より前に書くこと）

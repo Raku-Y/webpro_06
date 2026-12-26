@@ -9,8 +9,20 @@
   <h1>アブノーマリティ一覧</h1>
   <form action="/abno" method="get">
     <input type="text" name="q" value="<%= q %>" placeholder="識別番号・名前・危険度など">
+    <select name="risk">
+      <option value="">危険度：すべて</option>
+      <% for( let v of risks ) { %>
+        <option value="<%= v %>" <% if( v == risk ) { %>selected<% } %>><%= v %></option>
+      <% } %>
+    </select>
+    <select name="damage">
+      <option value="">作業ダメージ：すべて</option>
+      <% for( let v of damages ) { %>
+        <option value="<%= v %>" <% if( v == damage ) { %>selected<% } %>><%= v %></option>
+      <% } %>
+    </select>
     <input type="submit" value="絞り込み">
-    <% if( q != "" ) { %>
+    <% if( q != "" || risk != "" || damage != "" ) { %>
       <a href="/abno">すべて表示</a>
     <% } %>
   </form>

@@ -9,8 +9,20 @@
   <h1>ギター一覧</h1>
   <form action="/guitar" method="get">
     <input type="text" name="q" value="<%= q %>" placeholder="メーカー・モデル・種類・色">
+    <select name="maker">
+      <option value="">メーカー：すべて</option>
+      <% for( let v of makers ) { %>
+        <option value="<%= v %>" <% if( v == maker ) { %>selected<% } %>><%= v %></option>
+      <% } %>
+    </select>
+    <select name="type">
+      <option value="">種類：すべて</option>
+      <% for( let v of types ) { %>
+        <option value="<%= v %>" <% if( v == type ) { %>selected<% } %>><%= v %></option>
+      <% } %>
+    </select>
     <input type="submit" value="絞り込み">
-    <% if( q != "" ) { %>
+    <% if( q != "" || maker != "" || type != "" ) { %>
       <a href="/guitar">すべて表示</a>
     <% } %>
   </form>
