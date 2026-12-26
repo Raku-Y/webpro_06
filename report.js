@@ -37,6 +37,10 @@ app.get("/guitar/create", (req, res) => {
 
 // 追加処理
 app.post("/guitar", (req, res) => {
+  // 値段はマイナスにできない
+  if( Number( req.body.price ) < 0 ) {
+    return res.status(400).render('error', { message: "値段は0以上で入力してください", back: "/guitar/create" });
+  }
   // idは今ある最大のid+1にする（削除後に重複しないように）
   let id = 1;
   for( let row of guitar ) {
@@ -80,6 +84,10 @@ app.post("/guitar/update/:number", (req, res) => {
   const number = req.params.number;
   if( !guitar[ number ] ) {
     return res.status(404).render('error', { message: "そのギターは存在しません", back: "/guitar" });
+  }
+  // 値段はマイナスにできない
+  if( Number( req.body.price ) < 0 ) {
+    return res.status(400).render('error', { message: "値段は0以上で入力してください", back: "/guitar/edit/" + number });
   }
   // idは変更しない
   guitar[ number ].maker = req.body.maker;
@@ -282,6 +290,10 @@ app.get("/identity/create", (req, res) => {
 
 // 追加処理
 app.post("/identity", (req, res) => {
+  // HPはマイナスにできない
+  if( Number( req.body.hp ) < 0 ) {
+    return res.status(400).render('error', { message: "HPは0以上で入力してください", back: "/identity/create" });
+  }
   // 囚人名から囚人番号を求める（対応表にない名前は登録しない）
   const index = sinners.indexOf( req.body.sinner );
   if( index == -1 ) {
@@ -338,6 +350,10 @@ app.post("/identity/update/:number", (req, res) => {
   const index = sinners.indexOf( req.body.sinner );
   if( index == -1 ) {
     return res.status(400).render('error', { message: "囚人名が正しくありません（" + sinners.join("，") + "）", back: "/identity/edit/" + number });
+  }
+  // HPはマイナスにできない
+  if( Number( req.body.hp ) < 0 ) {
+    return res.status(400).render('error', { message: "HPは0以上で入力してください", back: "/identity/edit/" + number });
   }
   // 囚人が変わった場合は，新しい囚人の番号を振り直す
   if( index + 1 != data.sinner_no ) {
