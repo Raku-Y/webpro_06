@@ -24,6 +24,12 @@
         <option value="<%= v %>" <% if( v == type ) { %>selected<% } %>><%= v %></option>
       <% } %>
     </select>
+    <select name="sort">
+      <option value="">並び順：登録順</option>
+      <% for( let s of sorts ) { %>
+        <option value="<%= s.value %>" <% if( s.value == sort ) { %>selected<% } %>><%= s.label %></option>
+      <% } %>
+    </select>
     <input type="submit" value="絞り込み">
     <% if( q != "" || maker != "" || type != "" ) { %>
       <a href="/guitar">すべて表示</a>

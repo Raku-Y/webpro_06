@@ -26,6 +26,7 @@ let guitar = [
 // 一覧表示（?q=文字 で文字の絞り込み，?maker=値，?type=値 で項目の絞り込み）
 app.get("/guitar", (req, res) => {
   const q = req.query.q || "";
+  const sort = req.query.sort || "";
   const maker = req.query.maker || "";
   const type = req.query.type || "";
   // メーカーの選択肢は，登録されているギターから重複なしで作る
@@ -45,7 +46,17 @@ app.get("/guitar", (req, res) => {
       list.push( { number: i, data: row } );
     }
   }
-  res.render('guitar/list', { list: list, q: q, maker: maker, type: type, makers: makers, types: types, message: messageText( req.query.msg ) });
+  // 並び替え（何も選ばなければ登録順のまま）
+  const sorts = [
+    { value: "price_desc", label: "値段の高い順" },
+    { value: "price_asc", label: "値段の低い順" }
+  ];
+  if( sort == "price_desc" ) {
+    list.sort( (a, b) => Number( b.data.price ) - Number( a.data.price ) );
+  } else if( sort == "price_asc" ) {
+    list.sort( (a, b) => Number( a.data.price ) - Number( b.data.price ) );
+  }
+  res.render('guitar/list', { list: list, q: q, maker: maker, type: type, makers: makers, types: types, sort: sort, sorts: sorts, message: messageText( req.query.msg ) });
 });
 
 // 追加フォーム（/guitar/:number より前に書くこと）
@@ -150,6 +161,7 @@ let abno = [
 // 一覧表示（?q=文字 で文字の絞り込み，?risk=値，?damage=値 で項目の絞り込み）
 app.get("/abno", (req, res) => {
   const q = req.query.q || "";
+  const sort = req.query.sort || "";
   const risk = req.query.risk || "";
   const damage = req.query.damage || "";
   const risks = [ "ZAYIN", "TETH", "HE", "WAW", "ALEPH" ];
@@ -165,7 +177,17 @@ app.get("/abno", (req, res) => {
       list.push( { number: i, data: row } );
     }
   }
-  res.render('abno/list', { list: list, q: q, risk: risk, damage: damage, risks: risks, damages: damages, message: messageText( req.query.msg ) });
+  // 並び替え（何も選ばなければ登録順のまま）
+  const sorts = [
+    { value: "risk_desc", label: "危険度の高い順" },
+    { value: "risk_asc", label: "危険度の低い順" }
+  ];
+  if( sort == "risk_desc" ) {
+    list.sort( (a, b) => risks.indexOf( b.data.risk ) - risks.indexOf( a.data.risk ) );
+  } else if( sort == "risk_asc" ) {
+    list.sort( (a, b) => risks.indexOf( a.data.risk ) - risks.indexOf( b.data.risk ) );
+  }
+  res.render('abno/list', { list: list, q: q, risk: risk, damage: damage, risks: risks, damages: damages, sort: sort, sorts: sorts, message: messageText( req.query.msg ) });
 });
 
 // 追加フォーム（/abno/:number より前に書くこと）
@@ -295,6 +317,7 @@ function sortIdentity() {
 // 一覧表示（?q=文字 で文字の絞り込み，?sinner=値，?rarity=値 で項目の絞り込み）
 app.get("/identity", (req, res) => {
   const q = req.query.q || "";
+  const sort = req.query.sort || "";
   const sinner = req.query.sinner || "";
   const rarity = req.query.rarity || "";
   const rarities = [ "0", "00", "000" ];
@@ -309,7 +332,17 @@ app.get("/identity", (req, res) => {
       list.push( { number: i, data: row } );
     }
   }
-  res.render('identity/list', { list: list, q: q, sinner: sinner, rarity: rarity, sinners: sinners, rarities: rarities, message: messageText( req.query.msg ) });
+  // 並び替え（何も選ばなければ登録順のまま）
+  const sorts = [
+    { value: "hp_desc", label: "HPの高い順" },
+    { value: "hp_asc", label: "HPの低い順" }
+  ];
+  if( sort == "hp_desc" ) {
+    list.sort( (a, b) => Number( b.data.hp ) - Number( a.data.hp ) );
+  } else if( sort == "hp_asc" ) {
+    list.sort( (a, b) => Number( a.data.hp ) - Number( b.data.hp ) );
+  }
+  res.render('identity/list', { list: list, q: q, sinner: sinner, rarity: rarity, sinners: sinners, rarities: rarities, sort: sort, sorts: sorts, message: messageText( req.query.msg ) });
 });
 
 // 追加フォーム（/identity/:number より前に書くこと）
