@@ -11,7 +11,7 @@
     <% let number = 0 %>
     <% for( let row of data ) { %>
       <tr>
-        <td><%= row.id %></td>
+        <td><%= row.sinner_no %>-<%= row.no %></td>
         <td><%= row.sinner %></td>
         <td><a href="/identity/<%= number %>"><%= row.name %></a></td>
         <td><%= row.rarity %></td>

@@ -8,7 +8,7 @@
   <h1><%= data.name %> <%= data.sinner %>の編集</h1>
   <form action="/identity/update/<%= number %>" method="post">
     <table border="1">
-      <tr><th>ID</th><td><%= data.id %></td></tr>
+      <tr><th>ID</th><td><%= data.sinner_no %>-<%= data.no %></td></tr>
       <tr><th>囚人</th><td><input type="text" name="sinner" value="<%= data.sinner %>" required></td></tr>
       <tr><th>人格名</th><td><input type="text" name="name" value="<%= data.name %>" required></td></tr>
       <tr><th>レアリティ</th><td><input type="text" name="rarity" value="<%= data.rarity %>"></td></tr>

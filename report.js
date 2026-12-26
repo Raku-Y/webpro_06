@@ -203,13 +203,35 @@ app.post("/abno/delete/:number", (req, res) => {
 });
 
 // ===== 人格 =====
+// 囚人名と囚人番号の対応表（配列の番号+1が囚人番号）
+const sinners = [ "イサン", "ファウスト", "ドンキホーテ", "良秀", "ムルソー", "ホンル",
+  "ヒースクリフ", "イシュメール", "ロージャ", "シンクレア", "ウーティス", "グレゴール" ];
+
+// sinner_no：囚人番号，no：その囚人の何番目の人格か（IDは「sinner_no-no」と表示する）
 let identity = [
-  { id:1, sinner:"イサン", name:"LCB囚人", rarity:"0", affiliation:"LCB", keyword:"", hp:"", speed:"", sins:"", passive:"", memo:"" },
-  { id:2, sinner:"ファウスト", name:"LCB囚人", rarity:"0", affiliation:"LCB", keyword:"", hp:"", speed:"", sins:"", passive:"", memo:"" },
-  { id:3, sinner:"ドンキホーテ", name:"LCB囚人", rarity:"0", affiliation:"LCB", keyword:"", hp:"", speed:"", sins:"", passive:"", memo:"" },
-  { id:4, sinner:"良秀", name:"LCB囚人", rarity:"0", affiliation:"LCB", keyword:"", hp:"", speed:"", sins:"", passive:"", memo:"" },
-  { id:5, sinner:"ムルソー", name:"LCB囚人", rarity:"0", affiliation:"LCB", keyword:"", hp:"", speed:"", sins:"", passive:"", memo:"" },
+  { sinner_no:1, no:1, sinner:"イサン", name:"LCB囚人", rarity:"0", affiliation:"LCB", keyword:"", hp:"", speed:"", sins:"", passive:"", memo:"" },
+  { sinner_no:2, no:1, sinner:"ファウスト", name:"LCB囚人", rarity:"0", affiliation:"LCB", keyword:"", hp:"", speed:"", sins:"", passive:"", memo:"" },
+  { sinner_no:3, no:1, sinner:"ドンキホーテ", name:"LCB囚人", rarity:"0", affiliation:"LCB", keyword:"", hp:"", speed:"", sins:"", passive:"", memo:"" },
+  { sinner_no:4, no:1, sinner:"良秀", name:"LCB囚人", rarity:"0", affiliation:"LCB", keyword:"", hp:"", speed:"", sins:"", passive:"", memo:"" },
+  { sinner_no:5, no:1, sinner:"ムルソー", name:"LCB囚人", rarity:"0", affiliation:"LCB", keyword:"", hp:"", speed:"", sins:"", passive:"", memo:"" },
 ];
+
+// その囚人の次の番号（一番大きいno+1）を求める
+function nextNo( sinner_no ) {
+  let no = 1;
+  for( let row of identity ) {
+    if( row.sinner_no == sinner_no && row.no >= no ) no = row.no + 1;
+  }
+  return no;
+}
+
+// 囚人番号順，同じ囚人の中では番号順に並べ替える
+function sortIdentity() {
+  identity.sort( (a, b) => {
+    if( a.sinner_no != b.sinner_no ) return a.sinner_no - b.sinner_no;
+    return a.no - b.no;
+  });
+}
 
 // 一覧表示
 app.get("/identity", (req, res) => {
@@ -223,13 +245,15 @@ app.get("/identity/create", (req, res) => {
 
 // 追加処理
 app.post("/identity", (req, res) => {
-  // idは今ある最大のid+1にする（削除後に重複しないように）
-  let id = 1;
-  for( let row of identity ) {
-    if( row.id >= id ) id = row.id + 1;
+  // 囚人名から囚人番号を求める（対応表にない名前は登録しない）
+  const index = sinners.indexOf( req.body.sinner );
+  if( index == -1 ) {
+    return res.status(400).send("囚人名が正しくありません（" + sinners.join("，") + "）<br><a href=\"/identity/create\">戻る</a>");
   }
+  const sinner_no = index + 1;
   const newdata = {
-    id: id,
+    sinner_no: sinner_no,
+    no: nextNo( sinner_no ),
     sinner: req.body.sinner,
     name: req.body.name,
     rarity: req.body.rarity,
@@ -242,6 +266,7 @@ app.post("/identity", (req, res) => {
     memo: req.body.memo
   };
   identity.push( newdata );
+  sortIdentity();
   console.log( newdata );
   res.redirect('/identity');
 });
@@ -269,22 +294,34 @@ app.get("/identity/edit/:number", (req, res) => {
 // 更新処理
 app.post("/identity/update/:number", (req, res) => {
   const number = req.params.number;
-  if( !identity[ number ] ) {
+  const data = identity[ number ];
+  if( !data ) {
     return res.status(404).send("その人格は存在しません");
   }
-  // idは変更しない
-  identity[ number ].sinner = req.body.sinner;
-  identity[ number ].name = req.body.name;
-  identity[ number ].rarity = req.body.rarity;
-  identity[ number ].affiliation = req.body.affiliation;
-  identity[ number ].keyword = req.body.keyword;
-  identity[ number ].hp = req.body.hp;
-  identity[ number ].speed = req.body.speed;
-  identity[ number ].sins = req.body.sins;
-  identity[ number ].passive = req.body.passive;
-  identity[ number ].memo = req.body.memo;
-  console.log( identity[ number ] );
-  res.redirect('/identity/' + number);
+  const index = sinners.indexOf( req.body.sinner );
+  if( index == -1 ) {
+    return res.status(400).send("囚人名が正しくありません（" + sinners.join("，") + "）<br><a href=\"/identity/edit/" + number + "\">戻る</a>");
+  }
+  // 囚人が変わった場合は，新しい囚人の番号を振り直す
+  if( index + 1 != data.sinner_no ) {
+    // 先に番号を求めてから囚人番号を変える（自分自身を数えないように）
+    data.no = nextNo( index + 1 );
+    data.sinner_no = index + 1;
+  }
+  data.sinner = req.body.sinner;
+  data.name = req.body.name;
+  data.rarity = req.body.rarity;
+  data.affiliation = req.body.affiliation;
+  data.keyword = req.body.keyword;
+  data.hp = req.body.hp;
+  data.speed = req.body.speed;
+  data.sins = req.body.sins;
+  data.passive = req.body.passive;
+  data.memo = req.body.memo;
+  sortIdentity();
+  console.log( data );
+  // 並べ替えで番号が変わることがあるので，探し直してから詳細表示に戻る
+  res.redirect('/identity/' + identity.indexOf( data ));
 });
 
 // 削除確認
