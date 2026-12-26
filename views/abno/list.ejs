@@ -7,17 +7,26 @@
 </head>
 <body>
   <h1>アブノーマリティ一覧</h1>
+  <form action="/abno" method="get">
+    <input type="text" name="q" value="<%= q %>" placeholder="識別番号・名前・危険度など">
+    <input type="submit" value="絞り込み">
+    <% if( q != "" ) { %>
+      <a href="/abno">すべて表示</a>
+    <% } %>
+  </form>
+  <% if( list.length == 0 ) { %>
+    <p>該当するアブノーマリティはありません</p>
+  <% } %>
   <table>
     <tr><th>ID</th><th>識別番号</th><th>名前</th><th>危険度</th></tr>
-    <% let number = 0 %>
-    <% for( let row of data ) { %>
+    <% for( let item of list ) { %>
+      <% const row = item.data %>
       <tr>
         <td><%= row.id %></td>
         <td><%= row.code %></td>
-        <td><a href="/abno/<%= number %>"><%= row.name %></a></td>
+        <td><a href="/abno/<%= item.number %>"><%= row.name %></a></td>
         <td><%= row.risk %></td>
       </tr>
-      <% number += 1 %>
     <% } %>
   </table>
   <p><a href="/abno/create">追加</a></p>

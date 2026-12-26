@@ -15,9 +15,19 @@ let guitar = [
   { id:5, maker:"Yamaha", model:"FG830", type:"アコギ", color:"ナチュラル", price:40000 },
 ];
 
-// 一覧表示
+// 一覧表示（?q=文字 で絞り込み）
 app.get("/guitar", (req, res) => {
-  res.render('guitar/list', { data: guitar });
+  const q = req.query.q || "";
+  // 絞り込み後も元の配列の番号で詳細ページに行けるように，番号とデータを組にして渡す
+  let list = [];
+  for( let i = 0; i < guitar.length; i++ ) {
+    const row = guitar[ i ];
+    const text = row.maker + " " + row.model + " " + row.type + " " + row.color;
+    if( q == "" || text.includes( q ) ) {
+      list.push( { number: i, data: row } );
+    }
+  }
+  res.render('guitar/list', { list: list, q: q });
 });
 
 // 追加フォーム（/guitar/:number より前に書くこと）
@@ -111,9 +121,19 @@ let abno = [
   { id:5, code:"O-06-20", name:"何もない", risk:"ALEPH", damage:"RED", escape:"する", ego:"ミミクリー", memo:"" },
 ];
 
-// 一覧表示
+// 一覧表示（?q=文字 で絞り込み）
 app.get("/abno", (req, res) => {
-  res.render('abno/list', { data: abno });
+  const q = req.query.q || "";
+  // 絞り込み後も元の配列の番号で詳細ページに行けるように，番号とデータを組にして渡す
+  let list = [];
+  for( let i = 0; i < abno.length; i++ ) {
+    const row = abno[ i ];
+    const text = row.code + " " + row.name + " " + row.risk + " " + row.damage + " " + row.escape + " " + row.ego + " " + row.memo;
+    if( q == "" || text.includes( q ) ) {
+      list.push( { number: i, data: row } );
+    }
+  }
+  res.render('abno/list', { list: list, q: q });
 });
 
 // 追加フォーム（/abno/:number より前に書くこと）
@@ -240,9 +260,19 @@ function sortIdentity() {
   });
 }
 
-// 一覧表示
+// 一覧表示（?q=文字 で絞り込み）
 app.get("/identity", (req, res) => {
-  res.render('identity/list', { data: identity });
+  const q = req.query.q || "";
+  // 絞り込み後も元の配列の番号で詳細ページに行けるように，番号とデータを組にして渡す
+  let list = [];
+  for( let i = 0; i < identity.length; i++ ) {
+    const row = identity[ i ];
+    const text = row.sinner + " " + row.name + " " + row.rarity + " " + row.affiliation + " " + row.keyword + " " + row.sins + " " + row.memo;
+    if( q == "" || text.includes( q ) ) {
+      list.push( { number: i, data: row } );
+    }
+  }
+  res.render('identity/list', { list: list, q: q });
 });
 
 // 追加フォーム（/identity/:number より前に書くこと）
