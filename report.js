@@ -287,4 +287,25 @@ app.post("/identity/update/:number", (req, res) => {
   res.redirect('/identity/' + number);
 });
 
+// 削除確認
+app.get("/identity/delete/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = identity[ number ];
+  if( !detail ) {
+    return res.status(404).send("その人格は存在しません");
+  }
+  res.render('identity/delete', { number: number, data: detail });
+});
+
+// 削除処理
+app.post("/identity/delete/:number", (req, res) => {
+  const number = req.params.number;
+  if( !identity[ number ] ) {
+    return res.status(404).send("その人格は存在しません");
+  }
+  identity.splice( number, 1 );
+  console.log( identity );
+  res.redirect('/identity');
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
