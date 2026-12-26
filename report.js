@@ -50,7 +50,7 @@ app.get("/guitar/:number", (req, res) => {
   const number = req.params.number;
   const detail = guitar[ number ];
   if( !detail ) {
-    return res.status(404).send("そのギターは存在しません");
+    return res.status(404).render('error', { message: "そのギターは存在しません", back: "/guitar" });
   }
   res.render('guitar/detail', { number: number, data: detail });
 });
@@ -60,7 +60,7 @@ app.get("/guitar/edit/:number", (req, res) => {
   const number = req.params.number;
   const detail = guitar[ number ];
   if( !detail ) {
-    return res.status(404).send("そのギターは存在しません");
+    return res.status(404).render('error', { message: "そのギターは存在しません", back: "/guitar" });
   }
   res.render('guitar/edit', { number: number, data: detail });
 });
@@ -69,7 +69,7 @@ app.get("/guitar/edit/:number", (req, res) => {
 app.post("/guitar/update/:number", (req, res) => {
   const number = req.params.number;
   if( !guitar[ number ] ) {
-    return res.status(404).send("そのギターは存在しません");
+    return res.status(404).render('error', { message: "そのギターは存在しません", back: "/guitar" });
   }
   // idは変更しない
   guitar[ number ].maker = req.body.maker;
@@ -86,7 +86,7 @@ app.get("/guitar/delete/:number", (req, res) => {
   const number = req.params.number;
   const detail = guitar[ number ];
   if( !detail ) {
-    return res.status(404).send("そのギターは存在しません");
+    return res.status(404).render('error', { message: "そのギターは存在しません", back: "/guitar" });
   }
   res.render('guitar/delete', { number: number, data: detail });
 });
@@ -95,7 +95,7 @@ app.get("/guitar/delete/:number", (req, res) => {
 app.post("/guitar/delete/:number", (req, res) => {
   const number = req.params.number;
   if( !guitar[ number ] ) {
-    return res.status(404).send("そのギターは存在しません");
+    return res.status(404).render('error', { message: "そのギターは存在しません", back: "/guitar" });
   }
   guitar.splice( number, 1 );
   console.log( guitar );
@@ -148,7 +148,7 @@ app.get("/abno/:number", (req, res) => {
   const number = req.params.number;
   const detail = abno[ number ];
   if( !detail ) {
-    return res.status(404).send("そのアブノーマリティは存在しません");
+    return res.status(404).render('error', { message: "そのアブノーマリティは存在しません", back: "/abno" });
   }
   res.render('abno/detail', { number: number, data: detail });
 });
@@ -158,7 +158,7 @@ app.get("/abno/edit/:number", (req, res) => {
   const number = req.params.number;
   const detail = abno[ number ];
   if( !detail ) {
-    return res.status(404).send("そのアブノーマリティは存在しません");
+    return res.status(404).render('error', { message: "そのアブノーマリティは存在しません", back: "/abno" });
   }
   res.render('abno/edit', { number: number, data: detail });
 });
@@ -167,7 +167,7 @@ app.get("/abno/edit/:number", (req, res) => {
 app.post("/abno/update/:number", (req, res) => {
   const number = req.params.number;
   if( !abno[ number ] ) {
-    return res.status(404).send("そのアブノーマリティは存在しません");
+    return res.status(404).render('error', { message: "そのアブノーマリティは存在しません", back: "/abno" });
   }
   // idは変更しない
   abno[ number ].code = req.body.code;
@@ -186,7 +186,7 @@ app.get("/abno/delete/:number", (req, res) => {
   const number = req.params.number;
   const detail = abno[ number ];
   if( !detail ) {
-    return res.status(404).send("そのアブノーマリティは存在しません");
+    return res.status(404).render('error', { message: "そのアブノーマリティは存在しません", back: "/abno" });
   }
   res.render('abno/delete', { number: number, data: detail });
 });
@@ -195,7 +195,7 @@ app.get("/abno/delete/:number", (req, res) => {
 app.post("/abno/delete/:number", (req, res) => {
   const number = req.params.number;
   if( !abno[ number ] ) {
-    return res.status(404).send("そのアブノーマリティは存在しません");
+    return res.status(404).render('error', { message: "そのアブノーマリティは存在しません", back: "/abno" });
   }
   abno.splice( number, 1 );
   console.log( abno );
@@ -255,7 +255,7 @@ app.post("/identity", (req, res) => {
   // 囚人名から囚人番号を求める（対応表にない名前は登録しない）
   const index = sinners.indexOf( req.body.sinner );
   if( index == -1 ) {
-    return res.status(400).send("囚人名が正しくありません（" + sinners.join("，") + "）<br><a href=\"/identity/create\">戻る</a>");
+    return res.status(400).render('error', { message: "囚人名が正しくありません（" + sinners.join("，") + "）", back: "/identity/create" });
   }
   const sinner_no = index + 1;
   const newdata = {
@@ -283,7 +283,7 @@ app.get("/identity/:number", (req, res) => {
   const number = req.params.number;
   const detail = identity[ number ];
   if( !detail ) {
-    return res.status(404).send("その人格は存在しません");
+    return res.status(404).render('error', { message: "その人格は存在しません", back: "/identity" });
   }
   res.render('identity/detail', { number: number, data: detail });
 });
@@ -293,7 +293,7 @@ app.get("/identity/edit/:number", (req, res) => {
   const number = req.params.number;
   const detail = identity[ number ];
   if( !detail ) {
-    return res.status(404).send("その人格は存在しません");
+    return res.status(404).render('error', { message: "その人格は存在しません", back: "/identity" });
   }
   res.render('identity/edit', { number: number, data: detail });
 });
@@ -303,11 +303,11 @@ app.post("/identity/update/:number", (req, res) => {
   const number = req.params.number;
   const data = identity[ number ];
   if( !data ) {
-    return res.status(404).send("その人格は存在しません");
+    return res.status(404).render('error', { message: "その人格は存在しません", back: "/identity" });
   }
   const index = sinners.indexOf( req.body.sinner );
   if( index == -1 ) {
-    return res.status(400).send("囚人名が正しくありません（" + sinners.join("，") + "）<br><a href=\"/identity/edit/" + number + "\">戻る</a>");
+    return res.status(400).render('error', { message: "囚人名が正しくありません（" + sinners.join("，") + "）", back: "/identity/edit/" + number });
   }
   // 囚人が変わった場合は，新しい囚人の番号を振り直す
   if( index + 1 != data.sinner_no ) {
@@ -336,7 +336,7 @@ app.get("/identity/delete/:number", (req, res) => {
   const number = req.params.number;
   const detail = identity[ number ];
   if( !detail ) {
-    return res.status(404).send("その人格は存在しません");
+    return res.status(404).render('error', { message: "その人格は存在しません", back: "/identity" });
   }
   res.render('identity/delete', { number: number, data: detail });
 });
@@ -345,7 +345,7 @@ app.get("/identity/delete/:number", (req, res) => {
 app.post("/identity/delete/:number", (req, res) => {
   const number = req.params.number;
   if( !identity[ number ] ) {
-    return res.status(404).send("その人格は存在しません");
+    return res.status(404).render('error', { message: "その人格は存在しません", back: "/identity" });
   }
   identity.splice( number, 1 );
   console.log( identity );

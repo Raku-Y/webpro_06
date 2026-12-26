@@ -67,3 +67,9 @@ input[type="submit"].danger {
 input[type="submit"].danger:hover {
   background-color: #992222;
 }
+
+/* エラーメッセージ */
+.error {
+  color: #cc3333;
+  font-weight: bold;
+}
