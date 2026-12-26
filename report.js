@@ -209,11 +209,18 @@ const sinners = [ "イサン", "ファウスト", "ドンキホーテ", "良秀"
 
 // sinner_no：囚人番号，no：その囚人の何番目の人格か（IDは「sinner_no-no」と表示する）
 let identity = [
-  { sinner_no:1, no:1, sinner:"イサン", name:"LCB囚人", rarity:"0", affiliation:"LCB", keyword:"", hp:"", speed:"", sins:"", passive:"", memo:"" },
-  { sinner_no:2, no:1, sinner:"ファウスト", name:"LCB囚人", rarity:"0", affiliation:"LCB", keyword:"", hp:"", speed:"", sins:"", passive:"", memo:"" },
-  { sinner_no:3, no:1, sinner:"ドンキホーテ", name:"LCB囚人", rarity:"0", affiliation:"LCB", keyword:"", hp:"", speed:"", sins:"", passive:"", memo:"" },
-  { sinner_no:4, no:1, sinner:"良秀", name:"LCB囚人", rarity:"0", affiliation:"LCB", keyword:"", hp:"", speed:"", sins:"", passive:"", memo:"" },
-  { sinner_no:5, no:1, sinner:"ムルソー", name:"LCB囚人", rarity:"0", affiliation:"LCB", keyword:"", hp:"", speed:"", sins:"", passive:"", memo:"" },
+  { sinner_no:1, no:1, sinner:"イサン", name:"LCB囚人", rarity:"0", affiliation:"LCB", keyword:"", hp:233, speed:"4-8", sins:"怠惰，嫉妬，憂鬱", passive:"", memo:"" },
+  { sinner_no:2, no:1, sinner:"ファウスト", name:"LCB囚人", rarity:"0", affiliation:"LCB", keyword:"", hp:273, speed:"2-4", sins:"暴食，怠惰，傲慢", passive:"", memo:"" },
+  { sinner_no:3, no:1, sinner:"ドンキホーテ", name:"LCB囚人", rarity:"0", affiliation:"LCB", keyword:"", hp:214, speed:"3-6", sins:"暴食，嫉妬，色欲", passive:"", memo:"" },
+  { sinner_no:4, no:1, sinner:"良秀", name:"LCB囚人", rarity:"0", affiliation:"LCB", keyword:"", hp:214, speed:"3-6", sins:"傲慢，色欲，暴食", passive:"", memo:"" },
+  { sinner_no:5, no:1, sinner:"ムルソー", name:"LCB囚人", rarity:"0", affiliation:"LCB", keyword:"", hp:292, speed:"2-3", sins:"憂鬱，傲慢，怠惰", passive:"", memo:"" },
+  { sinner_no:6, no:1, sinner:"ホンル", name:"LCB囚人", rarity:"0", affiliation:"LCB", keyword:"", hp:214, speed:"3-6", sins:"色欲，怠惰，傲慢", passive:"", memo:"" },
+  { sinner_no:7, no:1, sinner:"ヒースクリフ", name:"LCB囚人", rarity:"0", affiliation:"LCB", keyword:"", hp:253, speed:"2-5", sins:"色欲，憤怒，嫉妬", passive:"", memo:"" },
+  { sinner_no:8, no:1, sinner:"イシュメール", name:"LCB囚人", rarity:"0", affiliation:"LCB", keyword:"", hp:253, speed:"5-8", sins:"憂鬱，暴食，憤怒", passive:"", memo:"" },
+  { sinner_no:9, no:1, sinner:"ロージャ", name:"LCB囚人", rarity:"0", affiliation:"LCB", keyword:"", hp:253, speed:"2-5", sins:"憤怒，傲慢，暴食", passive:"", memo:"" },
+  { sinner_no:10, no:1, sinner:"シンクレア", name:"LCB囚人", rarity:"0", affiliation:"LCB", keyword:"", hp:195, speed:"3-7", sins:"嫉妬，憤怒，傲慢", passive:"", memo:"" },
+  { sinner_no:11, no:1, sinner:"ウーティス", name:"LCB囚人", rarity:"0", affiliation:"LCB", keyword:"", hp:195, speed:"3-7", sins:"憂鬱，傲慢，怠惰", passive:"", memo:"" },
+  { sinner_no:12, no:1, sinner:"グレゴール", name:"LCB囚人", rarity:"0", affiliation:"LCB", keyword:"", hp:233, speed:"3-7", sins:"怠惰，暴食，憂鬱", passive:"", memo:"" },
 ];
 
 // その囚人の次の番号（一番大きいno+1）を求める
