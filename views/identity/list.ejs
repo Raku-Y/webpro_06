@@ -7,6 +7,9 @@
 </head>
 <body>
   <h1>人格一覧</h1>
+  <% if( message != "" ) { %>
+    <p class="message"><%= message %></p>
+  <% } %>
   <form action="/identity" method="get">
     <input type="text" name="q" value="<%= q %>" placeholder="囚人・人格名・キーワードなど">
     <select name="sinner">

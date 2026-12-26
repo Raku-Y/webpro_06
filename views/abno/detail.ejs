@@ -7,6 +7,9 @@
 </head>
 <body>
   <h1><%= data.name %></h1>
+  <% if( message != "" ) { %>
+    <p class="message"><%= message %></p>
+  <% } %>
   <table>
     <tr><th>ID</th><td><%= data.id %></td></tr>
     <tr><th>識別番号</th><td><%= data.code %></td></tr>

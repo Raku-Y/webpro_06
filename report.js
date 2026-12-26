@@ -6,6 +6,14 @@ app.set('view engine', 'ejs');
 app.use("/public", express.static(__dirname + "/public"));
 app.use(express.urlencoded({ extended: true }));
 
+// 操作後のメッセージ（リダイレクト先のURLに ?msg=added などを付けて受け取る）
+function messageText( msg ) {
+  if( msg == "added" ) return "追加しました";
+  if( msg == "updated" ) return "更新しました";
+  if( msg == "deleted" ) return "削除しました";
+  return "";
+}
+
 // ===== ギター =====
 let guitar = [
   { id:1, maker:"Fender", model:"Stratocaster", type:"エレキ", color:"サンバースト", price:150000 },
@@ -37,7 +45,7 @@ app.get("/guitar", (req, res) => {
       list.push( { number: i, data: row } );
     }
   }
-  res.render('guitar/list', { list: list, q: q, maker: maker, type: type, makers: makers, types: types });
+  res.render('guitar/list', { list: list, q: q, maker: maker, type: type, makers: makers, types: types, message: messageText( req.query.msg ) });
 });
 
 // 追加フォーム（/guitar/:number より前に書くこと）
@@ -66,7 +74,7 @@ app.post("/guitar", (req, res) => {
   };
   guitar.push( newdata );
   console.log( newdata );
-  res.redirect('/guitar');
+  res.redirect('/guitar?msg=added');
 });
 
 // 詳細表示
@@ -76,7 +84,7 @@ app.get("/guitar/:number", (req, res) => {
   if( !detail ) {
     return res.status(404).render('error', { message: "そのギターは存在しません", back: "/guitar" });
   }
-  res.render('guitar/detail', { number: number, data: detail });
+  res.render('guitar/detail', { number: number, data: detail, message: messageText( req.query.msg ) });
 });
 
 // 編集フォーム
@@ -106,7 +114,7 @@ app.post("/guitar/update/:number", (req, res) => {
   guitar[ number ].color = req.body.color;
   guitar[ number ].price = req.body.price;
   console.log( guitar[ number ] );
-  res.redirect('/guitar/' + number);
+  res.redirect('/guitar/' + number + '?msg=updated');
 });
 
 // 削除確認
@@ -127,7 +135,7 @@ app.post("/guitar/delete/:number", (req, res) => {
   }
   guitar.splice( number, 1 );
   console.log( guitar );
-  res.redirect('/guitar');
+  res.redirect('/guitar?msg=deleted');
 });
 
 // ===== アブノーマリティ =====
@@ -157,7 +165,7 @@ app.get("/abno", (req, res) => {
       list.push( { number: i, data: row } );
     }
   }
-  res.render('abno/list', { list: list, q: q, risk: risk, damage: damage, risks: risks, damages: damages });
+  res.render('abno/list', { list: list, q: q, risk: risk, damage: damage, risks: risks, damages: damages, message: messageText( req.query.msg ) });
 });
 
 // 追加フォーム（/abno/:number より前に書くこと）
@@ -184,7 +192,7 @@ app.post("/abno", (req, res) => {
   };
   abno.push( newdata );
   console.log( newdata );
-  res.redirect('/abno');
+  res.redirect('/abno?msg=added');
 });
 
 // 詳細表示
@@ -194,7 +202,7 @@ app.get("/abno/:number", (req, res) => {
   if( !detail ) {
     return res.status(404).render('error', { message: "そのアブノーマリティは存在しません", back: "/abno" });
   }
-  res.render('abno/detail', { number: number, data: detail });
+  res.render('abno/detail', { number: number, data: detail, message: messageText( req.query.msg ) });
 });
 
 // 編集フォーム
@@ -222,7 +230,7 @@ app.post("/abno/update/:number", (req, res) => {
   abno[ number ].ego = req.body.ego;
   abno[ number ].memo = req.body.memo;
   console.log( abno[ number ] );
-  res.redirect('/abno/' + number);
+  res.redirect('/abno/' + number + '?msg=updated');
 });
 
 // 削除確認
@@ -243,7 +251,7 @@ app.post("/abno/delete/:number", (req, res) => {
   }
   abno.splice( number, 1 );
   console.log( abno );
-  res.redirect('/abno');
+  res.redirect('/abno?msg=deleted');
 });
 
 // ===== 人格 =====
@@ -301,7 +309,7 @@ app.get("/identity", (req, res) => {
       list.push( { number: i, data: row } );
     }
   }
-  res.render('identity/list', { list: list, q: q, sinner: sinner, rarity: rarity, sinners: sinners, rarities: rarities });
+  res.render('identity/list', { list: list, q: q, sinner: sinner, rarity: rarity, sinners: sinners, rarities: rarities, message: messageText( req.query.msg ) });
 });
 
 // 追加フォーム（/identity/:number より前に書くこと）
@@ -338,7 +346,7 @@ app.post("/identity", (req, res) => {
   identity.push( newdata );
   sortIdentity();
   console.log( newdata );
-  res.redirect('/identity');
+  res.redirect('/identity?msg=added');
 });
 
 // 詳細表示
@@ -348,7 +356,7 @@ app.get("/identity/:number", (req, res) => {
   if( !detail ) {
     return res.status(404).render('error', { message: "その人格は存在しません", back: "/identity" });
   }
-  res.render('identity/detail', { number: number, data: detail });
+  res.render('identity/detail', { number: number, data: detail, message: messageText( req.query.msg ) });
 });
 
 // 編集フォーム
@@ -395,7 +403,7 @@ app.post("/identity/update/:number", (req, res) => {
   sortIdentity();
   console.log( data );
   // 並べ替えで番号が変わることがあるので，探し直してから詳細表示に戻る
-  res.redirect('/identity/' + identity.indexOf( data ));
+  res.redirect('/identity/' + identity.indexOf( data ) + '?msg=updated');
 });
 
 // 削除確認
@@ -416,7 +424,7 @@ app.post("/identity/delete/:number", (req, res) => {
   }
   identity.splice( number, 1 );
   console.log( identity );
-  res.redirect('/identity');
+  res.redirect('/identity?msg=deleted');
 });
 
 app.listen(8080, () => console.log("Example app listening on port 8080!"));

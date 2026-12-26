@@ -79,3 +79,11 @@ select {
   padding: 4px;
   margin-right: 4px;
 }
+
+/* 操作後のメッセージ */
+.message {
+  background-color: #e6f4ea;
+  border-left: 4px solid #2e7d32;
+  padding: 8px 12px;
+  color: #1b5e20;
+}

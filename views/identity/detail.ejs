@@ -7,6 +7,9 @@
 </head>
 <body>
   <h1><%= data.name %> <%= data.sinner %></h1>
+  <% if( message != "" ) { %>
+    <p class="message"><%= message %></p>
+  <% } %>
   <table>
     <tr><th>ID</th><td><%= data.sinner_no %>-<%= data.no %></td></tr>
     <tr><th>囚人</th><td><%= data.sinner %></td></tr>

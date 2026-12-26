@@ -7,6 +7,9 @@
 </head>
 <body>
   <h1>ギター一覧</h1>
+  <% if( message != "" ) { %>
+    <p class="message"><%= message %></p>
+  <% } %>
   <form action="/guitar" method="get">
     <input type="text" name="q" value="<%= q %>" placeholder="メーカー・モデル・種類・色">
     <select name="maker">

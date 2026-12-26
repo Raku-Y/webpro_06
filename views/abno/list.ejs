@@ -7,6 +7,9 @@
 </head>
 <body>
   <h1>アブノーマリティ一覧</h1>
+  <% if( message != "" ) { %>
+    <p class="message"><%= message %></p>
+  <% } %>
   <form action="/abno" method="get">
     <input type="text" name="q" value="<%= q %>" placeholder="識別番号・名前・危険度など">
     <select name="risk">
