@@ -283,18 +283,18 @@ const sinners = [ "イサン", "ファウスト", "ドンキホーテ", "良秀"
 
 // sinner_no：囚人番号，no：その囚人の何番目の人格か（IDは「sinner_no-no」と表示する）
 let identity = [
-  { sinner_no:1, no:1, sinner:"イサン", name:"LCB囚人", rarity:"0", affiliation:"LCB", keyword:"", hp:233, speed:"4-8", sins:"怠惰，嫉妬，憂鬱", passive:"", memo:"" },
-  { sinner_no:2, no:1, sinner:"ファウスト", name:"LCB囚人", rarity:"0", affiliation:"LCB", keyword:"", hp:273, speed:"2-4", sins:"暴食，怠惰，傲慢", passive:"", memo:"" },
-  { sinner_no:3, no:1, sinner:"ドンキホーテ", name:"LCB囚人", rarity:"0", affiliation:"LCB", keyword:"", hp:214, speed:"3-6", sins:"暴食，嫉妬，色欲", passive:"", memo:"" },
-  { sinner_no:4, no:1, sinner:"良秀", name:"LCB囚人", rarity:"0", affiliation:"LCB", keyword:"", hp:214, speed:"3-6", sins:"傲慢，色欲，暴食", passive:"", memo:"" },
-  { sinner_no:5, no:1, sinner:"ムルソー", name:"LCB囚人", rarity:"0", affiliation:"LCB", keyword:"", hp:292, speed:"2-3", sins:"憂鬱，傲慢，怠惰", passive:"", memo:"" },
-  { sinner_no:6, no:1, sinner:"ホンル", name:"LCB囚人", rarity:"0", affiliation:"LCB", keyword:"", hp:214, speed:"3-6", sins:"色欲，怠惰，傲慢", passive:"", memo:"" },
-  { sinner_no:7, no:1, sinner:"ヒースクリフ", name:"LCB囚人", rarity:"0", affiliation:"LCB", keyword:"", hp:253, speed:"2-5", sins:"色欲，憤怒，嫉妬", passive:"", memo:"" },
-  { sinner_no:8, no:1, sinner:"イシュメール", name:"LCB囚人", rarity:"0", affiliation:"LCB", keyword:"", hp:253, speed:"5-8", sins:"憂鬱，暴食，憤怒", passive:"", memo:"" },
-  { sinner_no:9, no:1, sinner:"ロージャ", name:"LCB囚人", rarity:"0", affiliation:"LCB", keyword:"", hp:253, speed:"2-5", sins:"憤怒，傲慢，暴食", passive:"", memo:"" },
-  { sinner_no:10, no:1, sinner:"シンクレア", name:"LCB囚人", rarity:"0", affiliation:"LCB", keyword:"", hp:195, speed:"3-7", sins:"嫉妬，憤怒，傲慢", passive:"", memo:"" },
-  { sinner_no:11, no:1, sinner:"ウーティス", name:"LCB囚人", rarity:"0", affiliation:"LCB", keyword:"", hp:195, speed:"3-7", sins:"憂鬱，傲慢，怠惰", passive:"", memo:"" },
-  { sinner_no:12, no:1, sinner:"グレゴール", name:"LCB囚人", rarity:"0", affiliation:"LCB", keyword:"", hp:233, speed:"3-7", sins:"怠惰，暴食，憂鬱", passive:"", memo:"" },
+  { sinner_no:1, no:1, sinner:"イサン", name:"LCB囚人", rarity:"0", affiliation:"LCB", keyword:"沈潜", hp:233, speed:"4-8", sins:"憂鬱，嫉妬，怠惰", passive:"情報伝達（憂鬱×4 共鳴）：操作パネルにて、自分より後ろの味方2名にダメージ量増加1を付与", memo:"" },
+  { sinner_no:2, no:1, sinner:"ファウスト", name:"LCB囚人", rarity:"0", affiliation:"LCB", keyword:"", hp:273, speed:"2-4", sins:"傲慢，怠惰，暴食", passive:"分析（傲慢×2 共鳴）：マイナス効果に掛かっている対象への与ダメージ量+10%", memo:"" },
+  { sinner_no:3, no:1, sinner:"ドンキホーテ", name:"LCB囚人", rarity:"0", affiliation:"LCB", keyword:"出血", hp:214, speed:"3-6", sins:"色欲，嫉妬，暴食", passive:"正義の成敗（色欲×3 共鳴）：マッチ勝利時、該当スキルの与ダメージ量+10%", memo:"" },
+  { sinner_no:4, no:1, sinner:"良秀", name:"LCB囚人", rarity:"0", affiliation:"LCB", keyword:"呼吸", hp:214, speed:"3-6", sins:"暴食，色欲，傲慢", passive:"無差別的芸術（暴食×3 共鳴）：自分の被ダメージ量と与ダメージ量をそれぞれ+25%", memo:"" },
+  { sinner_no:5, no:1, sinner:"ムルソー", name:"LCB囚人", rarity:"0", affiliation:"LCB", keyword:"振動", hp:292, speed:"2-3", sins:"怠惰，傲慢，憂鬱", passive:"覚悟（怠惰×2 保有）：戦闘開始時、自分の体力が50%未満なら保護1を得る", memo:"" },
+  { sinner_no:6, no:1, sinner:"ホンル", name:"LCB囚人", rarity:"0", affiliation:"LCB", keyword:"破裂，沈潜", hp:214, speed:"3-6", sins:"傲慢，怠惰，色欲", passive:"遊戯（怠惰×2 共鳴）：次のターン開始時、精神力を6回復", memo:"" },
+  { sinner_no:7, no:1, sinner:"ヒースクリフ", name:"LCB囚人", rarity:"0", affiliation:"LCB", keyword:"振動", hp:253, speed:"2-5", sins:"嫉妬，憤怒，色欲", passive:"ルサンチマン（嫉妬×4 共鳴）：対象が自分より最大体力が高ければダメージ量+10%", memo:"" },
+  { sinner_no:8, no:1, sinner:"イシュメール", name:"LCB囚人", rarity:"0", affiliation:"LCB", keyword:"振動", hp:253, speed:"5-8", sins:"憤怒，暴食，憂鬱", passive:"足掻く（憤怒×3 保有）：マッチ進行時、自分の体力が25%未満ならマッチ威力+1", memo:"" },
+  { sinner_no:9, no:1, sinner:"ロージャ", name:"LCB囚人", rarity:"0", affiliation:"LCB", keyword:"出血", hp:253, speed:"2-5", sins:"暴食，傲慢，憤怒", passive:"断悪（憤怒×5 保有）：攻撃的中時、50%の確率で出血1を付与", memo:"" },
+  { sinner_no:10, no:1, sinner:"シンクレア", name:"LCB囚人", rarity:"0", affiliation:"LCB", keyword:"破裂", hp:195, speed:"3-7", sins:"傲慢，憤怒，嫉妬", passive:"覚悟（傲慢×3 保有）：このターンで味方が死亡すると、次のターンに攻撃威力増加1を得る", memo:"" },
+  { sinner_no:11, no:1, sinner:"ウーティス", name:"LCB囚人", rarity:"0", affiliation:"LCB", keyword:"破裂", hp:195, speed:"3-7", sins:"怠惰，傲慢，憂鬱", passive:"処刑（怠惰×4 保有）：対象の精神力が0未満のとき、与ダメージ量+10%", memo:"" },
+  { sinner_no:12, no:1, sinner:"グレゴール", name:"LCB囚人", rarity:"0", affiliation:"LCB", keyword:"破裂", hp:233, speed:"3-7", sins:"憂鬱，暴食，怠惰", passive:"強制生存（憂鬱×3 保有）：戦闘開始時、自分の体力を5回復", memo:"" },
 ];
 
 // その囚人の次の番号（一番大きいno+1）を求める
