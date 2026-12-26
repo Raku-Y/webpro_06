@@ -2,12 +2,13 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8">
+  <link rel="stylesheet" href="/public/style.css">
   <title>アブノーマリティの追加</title>
 </head>
 <body>
   <h1>アブノーマリティの追加</h1>
   <form action="/abno" method="post">
-    <table border="1">
+    <table>
       <tr><th>識別番号</th><td><input type="text" name="code" placeholder="O-03-03" required></td></tr>
       <tr><th>名前</th><td><input type="text" name="name" required></td></tr>
       <tr><th>危険度</th><td><input type="text" name="risk" placeholder="ZAYIN／TETH／HE／WAW／ALEPH"></td></tr>
