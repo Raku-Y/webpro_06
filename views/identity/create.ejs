@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>人格の追加</title>
+</head>
+<body>
+  <h1>人格の追加</h1>
+  <form action="/identity" method="post">
+    <table border="1">
+      <tr><th>囚人</th><td><input type="text" name="sinner" placeholder="イサン" required></td></tr>
+      <tr><th>人格名</th><td><input type="text" name="name" required></td></tr>
+      <tr><th>レアリティ</th><td><input type="text" name="rarity" placeholder="0／00／000"></td></tr>
+      <tr><th>所属</th><td><input type="text" name="affiliation"></td></tr>
+      <tr><th>キーワード</th><td><input type="text" name="keyword" placeholder="出血，破裂"></td></tr>
+      <tr><th>HP</th><td><input type="number" name="hp"></td></tr>
+      <tr><th>速度</th><td><input type="text" name="speed" placeholder="3〜6"></td></tr>
+      <tr><th>スキル属性</th><td><input type="text" name="sins" placeholder="憂鬱，傲慢，嫉妬"></td></tr>
+      <tr><th>パッシブ</th><td><input type="text" name="passive"></td></tr>
+      <tr><th>メモ</th><td><input type="text" name="memo"></td></tr>
+    </table>
+    <input type="submit" value="登録">
+  </form>
+  <p><a href="/identity">一覧に戻る</a></p>
+</body>
+</html>

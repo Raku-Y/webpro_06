@@ -216,6 +216,36 @@ app.get("/identity", (req, res) => {
   res.render('identity/list', { data: identity });
 });
 
+// 追加フォーム（/identity/:number より前に書くこと）
+app.get("/identity/create", (req, res) => {
+  res.render('identity/create');
+});
+
+// 追加処理
+app.post("/identity", (req, res) => {
+  // idは今ある最大のid+1にする（削除後に重複しないように）
+  let id = 1;
+  for( let row of identity ) {
+    if( row.id >= id ) id = row.id + 1;
+  }
+  const newdata = {
+    id: id,
+    sinner: req.body.sinner,
+    name: req.body.name,
+    rarity: req.body.rarity,
+    affiliation: req.body.affiliation,
+    keyword: req.body.keyword,
+    hp: req.body.hp,
+    speed: req.body.speed,
+    sins: req.body.sins,
+    passive: req.body.passive,
+    memo: req.body.memo
+  };
+  identity.push( newdata );
+  console.log( newdata );
+  res.redirect('/identity');
+});
+
 // 詳細表示
 app.get("/identity/:number", (req, res) => {
   const number = req.params.number;
