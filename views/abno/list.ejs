@@ -46,7 +46,7 @@
         <td><%= row.id %></td>
         <td><%= row.code %></td>
         <td><a href="/abno/<%= item.number %>"><%= row.name %></a></td>
-        <td><%= row.risk %></td>
+        <td><span class="badge risk-<%= row.risk %>"><%= row.risk %></span></td>
       </tr>
     <% } %>
   </table>

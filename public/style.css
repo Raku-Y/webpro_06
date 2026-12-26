@@ -87,3 +87,35 @@ select {
   padding: 8px 12px;
   color: #1b5e20;
 }
+
+/* 色分け用のラベル */
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  margin-right: 4px;
+  border-radius: 4px;
+  color: white;
+  font-weight: bold;
+}
+
+/* アブノーマリティの危険度 */
+.risk-ZAYIN { background-color: #2e8b57; }
+.risk-TETH  { background-color: #1e6fd9; }
+.risk-HE    { background-color: #d4a017; }
+.risk-WAW   { background-color: #7b3fbf; }
+.risk-ALEPH { background-color: #c62828; }
+
+/* アブノーマリティの作業ダメージ */
+.damage-RED   { background-color: #c62828; }
+.damage-WHITE { background-color: #e8e2c8; color: #333; }
+.damage-BLACK { background-color: #4a2c55; }
+.damage-PALE  { background-color: #3fa7b5; }
+
+/* 人格のスキル属性（罪悪） */
+.sin-憤怒 { background-color: #c62828; }
+.sin-色欲 { background-color: #e8711a; }
+.sin-怠惰 { background-color: #d4a017; }
+.sin-暴食 { background-color: #7cb342; }
+.sin-憂鬱 { background-color: #1e88e5; }
+.sin-傲慢 { background-color: #283593; }
+.sin-嫉妬 { background-color: #7b1fa2; }

@@ -19,7 +19,11 @@
     <tr><th>キーワード</th><td><%= data.keyword %></td></tr>
     <tr><th>HP</th><td><%= data.hp %></td></tr>
     <tr><th>速度</th><td><%= data.speed %></td></tr>
-    <tr><th>スキル属性</th><td><%= data.sins %></td></tr>
+    <tr><th>スキル属性</th><td>
+      <% for( let sin of data.sins.split("，") ) { %>
+        <% if( sin != "" ) { %><span class="badge sin-<%= sin %>"><%= sin %></span><% } %>
+      <% } %>
+    </td></tr>
     <tr><th>パッシブ</th><td><%= data.passive %></td></tr>
     <tr><th>メモ</th><td><%= data.memo %></td></tr>
   </table>
